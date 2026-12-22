@@ -1,37 +1,41 @@
-import { useEffect } from "react";
-import Nav from "@/components/portfolio/Nav";
-import Hero from "@/components/portfolio/Hero";
-import Work from "@/components/portfolio/Work";
-import Stack from "@/components/portfolio/Stack";
-import Journey from "@/components/portfolio/Journey";
-import Contact from "@/components/portfolio/Contact";
-import SiteFooter from "@/components/portfolio/SiteFooter";
-import GridBackground from "@/components/portfolio/GridBackground";
-import { useActiveSection } from "@/hooks/use-active-section";
-import { SECTION_IDS } from "@/data/portfolioData";
-import { useThemeProgress } from "@/hooks/use-theme-progress";
+import { Suspense, lazy, useEffect } from "react";
+import Preloader from "@/components/site/Preloader";
+import Nav from "@/components/site/Nav";
+import Hero from "@/components/site/Hero";
+import About from "@/components/site/About";
+import Journey from "@/components/site/Journey";
+import Stack from "@/components/site/Stack";
+import Work from "@/components/site/Work";
+import Marquee from "@/components/site/Marquee";
+import Contact from "@/components/site/Contact";
+
+// Three.js is the heaviest dependency: load it after the page shell paints.
+const Scene = lazy(() => import("@/components/site/Scene"));
+const JourneyEmblems = lazy(() => import("@/components/site/JourneyEmblems"));
 
 const Index = () => {
-  const active = useActiveSection(SECTION_IDS);
-  const { progress, setProgress } = useThemeProgress();
-
   useEffect(() => {
-    document.title = "Oscar Dhamala";
+    document.title = "Oscar Dhamala | Full-stack engineer";
   }, []);
 
   return (
-    <div className="relative min-h-screen text-foreground">
-      <GridBackground />
-      <Nav active={active} themeProgress={progress} onThemeProgressChange={setProgress} />
-      <main className="pt-[104px]">
+    <>
+      <Suspense fallback={null}>
+        <Scene />
+        <JourneyEmblems />
+      </Suspense>
+      <Preloader />
+      <Nav />
+      <main className="relative">
         <Hero />
+        <About />
         <Journey />
         <Stack />
         <Work />
+        <Marquee />
         <Contact />
       </main>
-      <SiteFooter />
-    </div>
+    </>
   );
 };
 
