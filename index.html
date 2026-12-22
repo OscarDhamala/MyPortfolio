@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,19 @@
     <meta name="google-site-verification" content="1gUT4B_RVvxGkc8cK4sDoLHb00c3JF4XDuPVVEOSnMQ" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="theme-color" content="#F1ECE1" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("od-theme");
+          var theme = stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          var root = document.documentElement;
+          root.classList.remove("dark", "light");
+          root.classList.add(theme);
+          if (theme === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f1f1f3");
+        } catch (e) {}
+      })();
+    </script>
     <link rel="canonical" href="https://oscardhamala.com.np/" />
     <link rel="alternate" href="https://oscardhamala.com.np/" hreflang="en" />
     <link rel="alternate" href="https://oscardhamala.com.np/" hreflang="x-default" />

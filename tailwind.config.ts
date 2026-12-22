@@ -55,14 +55,17 @@ export default {
 				},
 			},
 			fontFamily: {
-				sans: ['Archivo', '-apple-system', '"Helvetica Neue"', 'sans-serif'],
-				mono: ['"IBM Plex Mono"', '"SFMono-Regular"', 'Consolas', 'monospace'],
-				signature: ['"Great Vibes"', 'cursive'],
+				sans: ['"Geist Variable"', '-apple-system', '"Helvetica Neue"', 'sans-serif'],
+				mono: ['"Geist Mono Variable"', '"SFMono-Regular"', 'Consolas', 'monospace'],
+				signature: ['"Mrs Saint Delafield"', 'cursive'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'
+			},
+			transitionTimingFunction: {
+				expo: 'cubic-bezier(0.16, 1, 0.3, 1)',
 			},
 			keyframes: {
 				'accordion-down': {

@@ -1,27 +1,16 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { ArrowLeft } from "@phosphor-icons/react";
+import PillLink from "@/components/site/PillLink";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-stone-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-stone-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
+const NotFound = () => (
+  <main className="mx-auto flex min-h-[100dvh] max-w-[1400px] flex-col justify-end gap-8 px-5 pb-16 md:px-8">
+    <h1 className="text-[clamp(6rem,24vw,22rem)] font-semibold leading-[0.85] tracking-[-0.07em]">
+      4<span className="text-accent">0</span>4
+    </h1>
+    <p className="max-w-[40ch] text-lg text-muted-foreground">This page doesn't exist. The rest of the site does.</p>
+    <div>
+      <PillLink href="/" label="Back home" icon={<ArrowLeft size={18} weight="bold" />} />
     </div>
-  );
-};
+  </main>
+);
 
 export default NotFound;

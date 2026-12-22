@@ -15,6 +15,8 @@ export interface ExperienceStep {
   period: string;
   live: boolean;
   progress: number;
+  /** Which 3D emblem the Journey card renders for this step. */
+  model: "laptop" | "code" | "sparkle" | "trophy" | "cap";
   description: string;
   points: string[];
 }
@@ -34,11 +36,31 @@ export interface NavLink {
 }
 
 export const HERO = {
-  headline: ["Builder.", "Brewer.", "Explorer."],
-  body: "I'm a full-stack engineer who turns messy product and UX problems into software that ships, converts, and scales — with a habit of automating the boring parts.",
+  headline: ["Builder. Brewer.", "Explorer."],
+  body: "Full-stack engineer turning messy product problems into software that ships, converts and scales.",
+};
+
+export const ABOUT = {
+  statement:
+    "I'm Oscar. I like the unglamorous middle of software: the data model, the edge cases, and the automation that quietly saves a team hours every week. These days I build full-stack products with LLMs and AI agents in the loop.",
+  facts: [
+    { value: "Top 50", label: "of 1000+ ideas at TBC Startup Fest" },
+    { value: "1st runner-up", label: "at the same festival, Kathmandu" },
+    { value: "BSc CS", label: "Taylor's University, IIMS College" },
+  ],
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "tombster",
+    name: "Tombster",
+    tagline: "Free daily pixel-art guessing games",
+    description:
+      "A home for daily pixel-art guessing games. Every game opens one new puzzle a day, the same for everyone. No download, no sign-up.",
+    tags: ["Next.js", "React", "Vercel", "Pixel art"],
+    image: "/media/Tombster.jpg",
+    link: "https://tombster.me/",
+  },
   {
     id: "amplify",
     name: "Amplify AI",
@@ -46,16 +68,16 @@ export const PROJECTS: Project[] = [
     description:
       "The AI chat application built on React, TypeScript, Supabase and Edge Functions for customized Poppy AI integration.",
     tags: ["React", "TypeScript", "Supabase", "Database", "Edge Function", "Poppy AI API"],
-    image: "/uploads/Amplify.png",
+    image: "/media/Amplify.jpg",
     link: "https://www.growonyt.com/",
   },
   {
     id: "gymbuddy",
     name: "GymBuddy",
     tagline: "Gym Management System",
-    description: "A perfect gym management system built using PHP and a MySQL database.",
+    description: "A gym management system for members, plans and check-ins, built with PHP and MySQL.",
     tags: ["PHP", "MySQL", "Tailwind CSS", "JSON", "AJAX"],
-    image: "/uploads/SS2.png",
+    image: "/media/SS2.jpg",
     link: "https://www.youtube.com/watch?v=YiwaMS80IBo",
   },
   {
@@ -65,26 +87,28 @@ export const PROJECTS: Project[] = [
     description:
       "MERN architecture integrated with AI to automatically categorize expenses and income as per user input.",
     tags: ["React", "Node.js", "Express", "MongoDB", "AI"],
-    image: "/uploads/Clarity.png",
+    image: "/media/Clarity.jpg",
     link: "https://clarity-oscar.vercel.app/",
   },
 ];
 
 export const TECH_GROUPS: TechGroup[] = [
-  { category: "Frontend", color: "#5ec8ff", items: ["React", "Next.js"] },
-  { category: "Backend", color: "#3fd67a", items: ["PHP", "Node.js", "Python", "REST API"] },
+  { category: "Frontend", color: "#5ec8ff", items: ["React", "Next.js", "Tailwind CSS", "Three.js"] },
+  { category: "Backend", color: "#3fd67a", items: ["PHP", "Node.js", "Express", "Hono", "Python", "REST API"] },
   { category: "Data & Cloud", color: "#e8b000", items: ["Supabase", "Docker", "MongoDB", "SQL", "PostgreSQL", "AWS", "Power BI"] },
-  { category: "AI & Automation", color: "#a78bfa", items: ["n8n", "TensorFlow", "AI Agents"] },
+  { category: "AI & Automation", color: "#a78bfa", items: ["n8n", "TensorFlow", "LangChain"] },
+  { category: "AI Agents", color: "#d97757", items: ["Claude", "Codex", "Antigravity", "Cursor", "Gemini", "GitHub Copilot"] },
 ];
 
 export const EXPERIENCE: ExperienceStep[] = [
   {
     phase: "Phase 01",
-    title: "Associate Software Engineer",
+    title: "Software Engineer",
     org: "LeftclickTech",
     period: "Apr 2026 - Present",
     live: true,
     progress: 62,
+    model: "laptop",
     description: "Developed a full-stack, in-house human resources and leave management system.",
     points: [
       "Built check-in/out, automatic invoice generation, email sending, ticketing, leave calendar, and leave balancing features.",
@@ -99,6 +123,7 @@ export const EXPERIENCE: ExperienceStep[] = [
     period: "Jun - Dec 2025",
     live: false,
     progress: 100,
+    model: "code",
     description:
       "Built an AI-powered web platform focused on smooth user interactions and reliable backend integrations.",
     points: [
@@ -114,6 +139,7 @@ export const EXPERIENCE: ExperienceStep[] = [
     period: "Mar - Jul 2025",
     live: false,
     progress: 100,
+    model: "sparkle",
     description:
       "Generated and optimized AI content while improving response quality through practical prompt engineering.",
     points: [
@@ -129,6 +155,7 @@ export const EXPERIENCE: ExperienceStep[] = [
     period: "Kathmandu",
     live: false,
     progress: 100,
+    model: "trophy",
     description: "Recognized at The British College Startup Fest in Kathmandu for innovation and execution.",
     points: ["Selected in Top 50 ideas among 1000+ applicants.", "Won first runner-up award."],
   },
@@ -139,6 +166,7 @@ export const EXPERIENCE: ExperienceStep[] = [
     period: "2023 - 2026",
     live: false,
     progress: 100,
+    model: "cap",
     description:
       "Built strong fundamentals through formal study and practical certifications in MERN and Python AI.",
     points: [
@@ -168,67 +196,4 @@ export const SOCIAL = {
   email: "https://mail.google.com/mail/?view=cm&fs=1&to=oscardhamala117@gmail.com",
 };
 
-export interface SearchItem {
-  id: string;
-  label: string;
-  sublabel: string;
-  sectionId: SectionId;
-  keywords: string;
-}
-
-const toKeywords = (...parts: string[]) => parts.join(" ").toLowerCase();
-
-export const SEARCH_INDEX: SearchItem[] = [
-  ...NAV_LINKS.map((link): SearchItem => ({
-    id: `nav-${link.id}`,
-    label: link.label,
-    sublabel: "Section",
-    sectionId: link.id,
-    keywords: toKeywords(link.label, "section", "page"),
-  })),
-  ...PROJECTS.map((project): SearchItem => ({
-    id: `project-${project.id}`,
-    label: project.name,
-    sublabel: project.tagline,
-    sectionId: "work",
-    keywords: toKeywords(project.name, project.tagline, project.description, ...project.tags),
-  })),
-  ...TECH_GROUPS.flatMap((group) =>
-    group.items.map((item): SearchItem => ({
-      id: `tech-${group.category}-${item}`,
-      label: item,
-      sublabel: `${group.category} · Stack`,
-      sectionId: "stack",
-      keywords: toKeywords(item, group.category, "stack", "tech", "toolkit"),
-    }))
-  ),
-  ...EXPERIENCE.map((step): SearchItem => ({
-    id: `experience-${step.phase}`,
-    label: step.title,
-    sublabel: `${step.org} · Journey`,
-    sectionId: "journey",
-    keywords: toKeywords(step.title, step.org, step.phase, step.description),
-  })),
-  {
-    id: "contact-email",
-    label: "Email",
-    sublabel: "Get in touch",
-    sectionId: "contact",
-    keywords: toKeywords("email", "contact", "mail", "get in touch"),
-  },
-  {
-    id: "contact-linkedin",
-    label: "LinkedIn",
-    sublabel: "Get in touch",
-    sectionId: "contact",
-    keywords: toKeywords("linkedin", "contact", "social"),
-  },
-  {
-    id: "contact-github",
-    label: "GitHub",
-    sublabel: "Get in touch",
-    sectionId: "contact",
-    keywords: toKeywords("github", "contact", "code", "social"),
-  },
-];
-
+export const EMAIL = "oscardhamala117@gmail.com";
