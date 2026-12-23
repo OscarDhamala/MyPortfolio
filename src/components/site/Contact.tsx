@@ -76,11 +76,19 @@ const Contact = () => {
     <section
       ref={rootRef}
       id="contact"
-      className="relative flex min-h-[100dvh] flex-col"
+      className="relative flex min-h-[100dvh] flex-col overflow-x-clip"
     >
-      <div className="relative mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-center gap-10 px-5 py-28 md:px-8 lg:grid-cols-12">
-        <div className="relative z-10 flex flex-col gap-10 lg:col-span-8">
-          <h2 className="c-title text-[clamp(3.25rem,10vw,10rem)] font-semibold leading-[0.92] tracking-[-0.06em]">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center gap-4 px-5 pb-8 pt-10 md:px-8 lg:py-[clamp(1.5rem,5dvh,3.5rem)]">
+        <div
+          data-blob="contact-mobile"
+          data-blob-scale="0.8"
+          data-blob-ring="1"
+          data-blob-amp="0.34"
+          className="aspect-square w-[min(44vw,24dvh)] self-end lg:hidden [@media(max-height:760px)]:hidden"
+        />
+
+        <div className="relative z-10 flex flex-col gap-[clamp(1rem,3dvh,2.5rem)] lg:max-w-[66%]">
+          <h2 className="c-title text-[clamp(3rem,min(10vw,14dvh),10rem)] font-semibold leading-[0.92] tracking-[-0.06em]">
             Let's build something.
           </h2>
 
@@ -122,7 +130,7 @@ const Contact = () => {
 
           <p
             aria-label="Signed, Oscar Dhamala"
-            className="c-sig -ml-1 -mt-2 w-fit select-none whitespace-nowrap px-3 py-4 font-signature text-[clamp(3.75rem,7.5vw,7rem)] font-normal leading-[1.25] text-foreground/90 signature-ink -rotate-[4deg]"
+            className="c-sig -ml-1 w-fit select-none whitespace-nowrap px-3 py-2 font-signature text-[clamp(3rem,min(7.5vw,10dvh),7rem)] font-normal leading-[1.15] text-foreground/90 signature-ink -rotate-[4deg]"
           >
             <span aria-hidden="true">Oscar Dhamala</span>
           </p>
@@ -137,13 +145,6 @@ const Contact = () => {
             className="aspect-square w-[min(44vw,620px)] translate-x-[18%]"
           />
         </div>
-        <div
-          data-blob="contact-mobile"
-          data-blob-scale="0.8"
-          data-blob-ring="1"
-          data-blob-amp="0.34"
-          className="mx-auto aspect-square w-[60vw] lg:hidden"
-        />
       </div>
 
       <footer className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 border-t border-foreground/10 px-5 py-6 text-sm text-muted-foreground md:px-8">
