@@ -21,7 +21,7 @@ const Nav = () => {
   const linkRefs = useRef<Partial<Record<SectionId, HTMLAnchorElement | null>>>({});
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Entrance after the preloader, then hide on scroll down / reveal on scroll up.
+  // Entrance after the preloader; visible only near the top, stays hidden once scrolled.
   useEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
@@ -31,8 +31,8 @@ const Nav = () => {
 
     const lenis = getLenis();
     let hidden = false;
-    const onScroll = ({ direction, scroll }: { direction: number; scroll: number }) => {
-      const shouldHide = direction === 1 && scroll > 240;
+    const onScroll = ({ scroll }: { scroll: number }) => {
+      const shouldHide = scroll > 240;
       if (shouldHide === hidden) return;
       hidden = shouldHide;
       gsap.to(bar, { yPercent: shouldHide ? -130 : 0, duration: 0.7, ease: "expo.out" });
